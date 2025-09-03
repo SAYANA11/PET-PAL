@@ -1,0 +1,224 @@
+<?php
+session_start();
+include('../config/config.php');
+
+// Check if user is logged in
+if (!isset($_SESSION['user_id'])) {
+    header("Location: ../login/login.php");
+    exit();
+}
+
+// Fetch data from `pet_request` and `fosterapplication` where `status = 'Complete'`
+$query = "
+    SELECT 
+        pr.petName, 
+        pr.pet_species, 
+        pr.pet_health, 
+        pr.pet_image, 
+        fa.first_name, 
+        fa.last_name, 
+        fa.pickup_date, 
+        fa.end_date
+    FROM pet_request pr
+    JOIN fosterapplication fa ON pr.post_id = fa.post_id
+    WHERE fa.status = 'Complete' AND pr.post_id = ?;
+";
+
+// Assuming you have a parameter for the post_id
+$post_id = 1; // Replace with the actual post_id to be filtered
+
+$stmt = $con->prepare($query);
+$stmt->bind_param("i", $post_id); // bind the post_id to the query
+$stmt->execute();
+$result = $stmt->get_result();
+
+if (!$result) {
+    die("Query Failed: " . $con->error);
+}
+
+$boardingRecords = $result->fetch_all(MYSQLI_ASSOC);
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Foster Records</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 150px;
+            height: 100vh;
+            background-color: #fafcfd;
+            box-shadow: black;
+            position: fixed;
+            margin-left: 10px;
+        }
+        
+
+        .Fcontent {
+            margin-left: 250px; 
+            padding: 50px;
+            background-color:rgb(211, 214, 219);
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        .Fcontainer {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            width: 100%;
+            margin: 0 auto; 
+            margin-top: 70px;
+        }
+
+        h2 {
+            color: #0085dd;
+            text-align: center;
+            margin-bottom: 20px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #0085dd;
+            color: #ffffff;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .close-btn {
+            background-color: #0085dd;
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .close-btn:hover {
+            background-color: #0078cc;
+        }
+
+        .view-image-btn {
+            color: #ffffff;
+            text-decoration: none;
+            padding: 5px 10px;
+            background-color: #0085dd;
+            border-radius: 4px;
+        }
+
+        .view-image-btn:hover {
+            background-color: #0078cc;
+        }
+        .back-button {
+            position: absolute;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            color: white;
+            background-color: #0085dd;
+            padding: 10px 15px;
+            border-radius: 5px;
+            border: 1px solid #0085dd;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .back-button:hover {
+            color: white;
+            background-color: #007bda;
+        }
+    </style>
+</head>
+<body>
+<?php include ('admin_sidebar.php'); ?>
+<div class="Fcontent">
+    <div class="Fcontainer">
+        <a href="record_button.php" class="back-button">
+            <i class="fas fa-arrow-left"></i> Back
+        </a>
+        <h2>Pet Foster Records</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Pet Name</th>
+                    <th>Pet Type</th>
+                    <th>Age</th>
+                    <th>Medical Condition</th>
+                    <th>Temporary Foster Parent</th>
+                    <th>Days to Foster</th>
+                    <th>Return Date</th>
+                    <th>View Image</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php if (!empty($boardingRecords)) {
+                    foreach ($boardingRecords as $record) {
+                        // Calculate the number of days between pickup_date and end_date
+                        $pickup_date = new DateTime($record['pickup_date']);
+                        $end_date = new DateTime($record['end_date']);
+                        $interval = $pickup_date->diff($end_date);
+                        $days_to_foster = $interval->days;
+
+                        // Extract the first image from the pet_image array (assuming it's serialized)
+                        $pet_image = isset($record['pet_image'][0]) ? $record['pet_image'][0] : ''; // Display the first image
+                        ?>
+                        <tr>
+                            <td><?php echo htmlspecialchars($record['petName']); ?></td>
+                            <td><?php echo htmlspecialchars($record['pet_species']); ?></td>
+                            <td>Young</td> <!-- You can change the 'Young' with actual age if available -->
+                            <td><?php echo htmlspecialchars($record['pet_health']); ?></td>
+                            <td><?php echo htmlspecialchars($record['first_name']) . " " . htmlspecialchars($record['last_name']); ?></td>
+                            <td><?php echo $days_to_foster; ?></td>
+                            <td><?php echo $end_date->format('Y-m-d'); ?></td> <!-- End Date without Time -->
+                            <td>
+                                <?php if (!empty($pet_image)) { ?>
+                                    <a href="<?php echo htmlspecialchars($pet_image); ?>" class="view-image-btn" target="_blank">View Image</a>
+                                <?php } else { ?>
+                                    No Image Available
+                                <?php } ?>
+                            </td>
+                        </tr>
+                    <?php }
+                } else { ?>
+                    <tr>
+                        <td colspan="8">No records found.</td>
+                    </tr>
+                <?php } ?>
+            </tbody>
+        </table>
+        <button class="close-btn" onclick="window.close();">Close</button>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,407 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
+.sidebar {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #fafcfd;
+    box-shadow: black;
+}
+
+.sidebar .nav-link {
+    color: black;
+    padding: 10px;
+}
+
+.sidebar .nav-link.active {
+    background-color: #194e86;
+    color: white;
+    border-radius: 12px;
+}
+
+.sidebar .nav-link:hover {
+    background-color: #194e86;
+    color: rgb(0, 0, 0);
+    border-radius: 12px;
+}
+
+.sidebar .nav-link i {
+    margin-right: 8px;
+}
+
+.content {
+    padding: 20px;
+    background-color: #e9ecef; 
+    min-height: 70vh; 
+}
+
+.section {
+    padding: 20px;
+    margin: 20px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+}
+
+.section h4 {
+    font-family: 'Poppins', sans-serif;
+}
+
+.card {
+    background-color: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 2rem;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    margin-top: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.card-title {
+    font-family: 'Poppins', sans-serif;
+}
+
+.card-text i {
+    margin-right: 8px;
+}
+
+.info-box {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    width: 90%;
+    min-height: 20px;
+    border: 1px solid #ccc;
+    padding: 8px;
+    overflow: auto;
+}
+
+.info-box p {
+    margin: 0;
+}
+
+.text-center.btn-primary {
+    margin-top: 10px;
+    background-color: #194e86;
+    border-color: #007bff;
+}
+
+.text-center.btn-primary:hover {
+    background-color: #65b1dd;
+}
+
+.info-box a {
+    text-decoration: none;
+    color: #194e86;
+}
+
+.info-box a:hover {
+    text-decoration: underline;
+}
+
+.profile-info {
+    margin-top: 20px;
+}
+
+.input-group {
+    width: 90%;
+}
+
+.adjustable-search {
+    border-radius: 20px;
+}
+
+.btn {
+    border-radius: 20px;
+}
+
+.sidebar .back-icon {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    cursor: pointer;
+    color: #333;
+    font-size: 20px;
+}
+
+.sidebar .back-icon:hover {
+    color: #194e86;
+}     
+
+
+#postsSection h4 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #194e86;
+    margin-bottom: 1rem;
+}
+
+
+.btn-group .btn-secondary {
+    background-color: #194e86;
+    color: white;
+    border-radius: 0.25rem;
+}
+
+.btn-group .btn-secondary:hover {
+    background-color: #2261a9;
+}
+
+.dropdown-menu {
+    border-radius: 0.25rem;
+}
+
+
+#petProfiles .card {
+    border: 1px solid #e3e6f0;
+    border-radius: 0.25rem;
+}
+
+#petProfiles .card-img-top {
+    border-radius: 0.25rem 0.25rem 0 0;
+}
+
+#petProfiles .card-body {
+    padding: 1rem;
+    text-align: center;
+}
+
+#petProfiles .card-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+#petProfiles .card-text {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    color: #6c757d;
+    margin-bottom: 1rem;
+}
+
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f8f9fa;
+}
+
+.section1 {
+    margin: 20px;
+}
+
+.favorites-header {
+    margin-bottom: 20px;
+}
+
+.border-line {
+    border-bottom: 2px solid #ddd;
+    margin-bottom: 20px;
+}
+
+.card {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 80%;
+    max-width: 300px; 
+    margin: auto; 
+}
+
+
+.card-img-top {
+    width: 100%;
+    height: 100px; 
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.animal-name {
+    margin: 10px 0;
+    font-size: 1.1rem;
+    color: #333;
+}
+
+.removebtn button {
+    border: none;
+    background-color: #dc3545;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.removebtn button:hover {
+    background-color: #c82333;
+}
+
+/* Media query for responsive design */
+@media (max-width: 768px) {
+    .card {
+        width: 100%; /* Full width on smaller screens */
+    }
+}
+
+#myPetSection {
+    padding: 1rem;
+}
+
+#petsContainer {
+    background-color: #f8f9fa;
+    border: 1px solid #e3e6f0;
+    border-radius: 0.25rem;
+    padding: 1rem;
+}
+
+.btn-primary {
+    background-color: #194e86;
+    border-color: #2365ab;
+    font-family: 'Poppins', sans-serif;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    border-color: #004085;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    border-color: #6c757d;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+    border-color: #545b62;
+}
+
+.form-label {
+    font-family: 'Poppins', sans-serif;
+}
+
+.form-control, .form-select, .form-control:focus, .form-select:focus {
+    border-color: #ced4da;
+    border-radius: 0.25rem;
+    box-shadow: none;
+}
+
+textarea.form-control {
+    resize: vertical;
+}
+
+.d-none {
+    display: none;
+}
+
+/* Request Section */
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f8f9fa;
+}
+
+.container {
+    margin-top: 20px;
+}
+
+#requestsSection {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+}
+
+.clickable-words {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+}
+
+.clickable-word {
+    font-size: 16px;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.clickable-word:hover {
+    background-color: #e9ecef;
+    color: #007bff;
+}
+
+.content1 {
+    display: block; 
+}
+
+.notification {
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 5px;
+    padding: 15px;
+    margin-bottom: 10px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.notification p {
+    margin: 0;
+    font-size: 16px;
+}
+
+/* Boarding Pet Section */
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f8f9fa;
+}
+.sectionB {
+    margin: 20px;
+}
+.cardB {
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.card-bodyB {
+    padding: 50px;
+}
+.pet-card-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 70%;
+    max-width: 300px;
+    height: 300px;
+    text-align: center;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(160, 156, 156, 0.1);
+}
+.pet-image {
+    width: 60%;
+    height: 50%; /* Adjust as needed */
+    object-fit: cover;
+    border-bottom: 2px solid #ddd;
+    border-radius: 8px;
+}
+h3 {
+    color: #333;
+    padding-bottom: 10px;
+}
+h4 {
+    margin-top: 10px;
+    color: #555;
+}
